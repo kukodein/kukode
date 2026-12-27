@@ -10,7 +10,6 @@ translation_key: "post-astro-js-framework-update"
 seo:
   title: "Astro JS Framework Update: Fitur Terbaru & Keunggulannya"
   description: "Temukan informasi lengkap mengenai Astro JS framework update, peningkatan performa, dan fitur baru yang wajib diketahui oleh developer web."
-seo:
   image: "/image/default-thumbnail.jpg"
 ---
 
