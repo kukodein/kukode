@@ -91,30 +91,30 @@ function serverHeadersIntegration() {
   RewriteRule ^id/author/([^/]+)/1/?$ /id/author/$1/ [R=301,L]
 </IfModule>
 `;
-        // 3. Build _redirects (Netlify)
+        // 3. Build _redirects (Cloudflare & Netlify)
         let redirectsContent = `# Pagination redirects (from /1/ back to root canonical URL)
-/article/1/  /article/  301!
-/article/1  /article/  301!
-/id/article/1/  /id/article/  301!
-/id/article/1  /id/article/  301!
-/portfolio/1/  /portfolio/  301!
-/portfolio/1  /portfolio/  301!
-/category/1/  /category/  301!
-/category/1  /category/  301!
-/id/category/1/  /id/category/  301!
-/id/category/1  /id/category/  301!
-/author/1/  /author/  301!
-/author/1  /author/  301!
-/id/author/1/  /id/author/  301!
-/id/author/1  /id/author/  301!
-/category/:category/1/  /category/:category/  301!
-/category/:category/1  /category/:category/  301!
-/id/category/:category/1/  /id/category/:category/  301!
-/id/category/:category/1  /id/category/:category/  301!
-/author/:author/1/  /author/:author/  301!
-/author/:author/1  /author/:author/  301!
-/id/author/:author/1/  /id/author/:author/  301!
-/id/author/:author/1  /id/author/:author/  301!
+/article/1/  /article/  301
+/article/1  /article/  301
+/id/article/1/  /id/article/  301
+/id/article/1  /id/article/  301
+/portfolio/1/  /portfolio/  301
+/portfolio/1  /portfolio/  301
+/category/1/  /category/  301
+/category/1  /category/  301
+/id/category/1/  /id/category/  301
+/id/category/1  /id/category/  301
+/author/1/  /author/  301
+/author/1  /author/  301
+/id/author/1/  /id/author/  301
+/id/author/1  /id/author/  301
+/category/:category/1/  /category/:category/  301
+/category/:category/1  /category/:category/  301
+/id/category/:category/1/  /id/category/:category/  301
+/id/category/:category/1  /id/category/:category/  301
+/author/:author/1/  /author/:author/  301
+/author/:author/1  /author/:author/  301
+/id/author/:author/1/  /id/author/:author/  301
+/id/author/:author/1  /id/author/:author/  301
 `;
         await fs.writeFile(path.join(outDir, '_redirects'), redirectsContent, 'utf-8');
       },
