@@ -14,9 +14,9 @@ interface Props {
   canonical?: string;
 }
 
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 const currentUrl = new URL(Astro.url.pathname, site).href;
-const currentLocale = Astro.currentLocale || 'en';
+const currentLocale = Astro.currentLocale || 'id';
 
 const {
   title,
@@ -55,7 +55,7 @@ const shouldNoIndex = noindex || isNotProduction;
 <!-- Hreflang Tags -->
 {alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
 {alternateId && <link rel="alternate" hreflang="id" href={alternateId} />}
-{alternateEn && <link rel="alternate" hreflang="x-default" href={alternateEn} />}
+{alternateId && <link rel="alternate" hreflang="x-default" href={alternateId} />}
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />

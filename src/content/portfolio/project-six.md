@@ -1,35 +1,28 @@
 ---
-title: "Project Six - MetricFlow App"
-custom_slug: "project-six"
+title: "Novellain — Online Novel Reader"
+custom_slug: "novellain"
 category: "Web App"
-client: "MetricFlow Technologies"
-year: "2024"
-description: "Interactive real-time telemetry dashboard interface for monitoring distributed cloud infrastructure metrics."
-image: "https://picsum.photos/600/400?46"
+client: "Novellain"
+year: "2025"
+description: "Web application for reading novels online with a clean, distraction-free, and user-friendly reading interface."
+image: "/image/portfolio/novellain.webp"
 gallery:
-  - image: "https://picsum.photos/1200/800?116"
-    caption: "Real-Time Telemetry Dashboard Overview & Metrics"
-  - image: "https://picsum.photos/1200/800?117"
-    caption: "Microservices Latency Matrix & Topology Graph"
-  - image: "https://picsum.photos/1200/800?118"
-    caption: "Alert Incident Management & Audit Log Feeds"
-live_url: "https://example.com/metricflow"
+  - image: "/image/portfolio/novellain.webp"
+    caption: "Novellain Reading Platform"
+live_url: "https://novellain.netlify.app/"
 tools:
-  - React
-  - TypeScript
-  - Tailwind CSS
-  - Chart.js
+  - Web Development
+  - UI/UX Design
+  - Responsive Layout
 featured: true
 draft: false
 ---
 
 ## Overview
 
-MetricFlow provides real-time system monitoring and health alerts for devops engineers managing microservices.
+Novellain was built to provide readers with a comfortable, responsive online novel reading experience across desktop and mobile devices.
 
-## Engineering Highlights
+## Scope of Work
 
-- High-throughput streaming data visualizations maintaining 60 FPS performance.
-- Intuitive keyboard shortcuts and query filters for rapid incident investigation.
-- Dark-mode optimized color palette adhering to WCAG AAA contrast standards.
-
+- **Reader-First Typography**: Clean layout and legible typography tailored for long-form reading sessions.
+- **Mobile-Friendly Navigation**: Easy chapter navigation and responsive layout for readers on smartphones.

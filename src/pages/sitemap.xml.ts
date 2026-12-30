@@ -11,7 +11,7 @@ interface SitemapItem {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://kukode.id';
   const today = new Date().toISOString().split('T')[0];
 
   const items: SitemapItem[] = [];
@@ -22,56 +22,56 @@ export const GET: APIRoute = async ({ site }) => {
     lastmod: today,
     changefreq: 'daily',
     priority: '1.0',
-    alternateEn: `${baseUrl}/`,
-    alternateId: `${baseUrl}/id/`,
+    alternateEn: `${baseUrl}/en/`,
+    alternateId: `${baseUrl}/`,
   });
 
   items.push({
-    loc: `${baseUrl}/id/`,
+    loc: `${baseUrl}/en/`,
     lastmod: today,
     changefreq: 'daily',
     priority: '1.0',
-    alternateEn: `${baseUrl}/`,
-    alternateId: `${baseUrl}/id/`,
+    alternateEn: `${baseUrl}/en/`,
+    alternateId: `${baseUrl}/`,
   });
 
   items.push({
-    loc: `${baseUrl}/article/`,
+    loc: `${baseUrl}/artikel/`,
     lastmod: today,
     changefreq: 'daily',
     priority: '0.9',
-    alternateEn: `${baseUrl}/article/`,
-    alternateId: `${baseUrl}/id/article/`,
+    alternateEn: `${baseUrl}/en/article/`,
+    alternateId: `${baseUrl}/artikel/`,
   });
 
   items.push({
-    loc: `${baseUrl}/id/article/`,
+    loc: `${baseUrl}/en/article/`,
     lastmod: today,
     changefreq: 'daily',
     priority: '0.9',
-    alternateEn: `${baseUrl}/article/`,
-    alternateId: `${baseUrl}/id/article/`,
+    alternateEn: `${baseUrl}/en/article/`,
+    alternateId: `${baseUrl}/artikel/`,
   });
 
   items.push({
-    loc: `${baseUrl}/author/`,
+    loc: `${baseUrl}/penulis/`,
     lastmod: today,
     changefreq: 'weekly',
     priority: '0.8',
-    alternateEn: `${baseUrl}/author/`,
-    alternateId: `${baseUrl}/id/author/`,
+    alternateEn: `${baseUrl}/en/author/`,
+    alternateId: `${baseUrl}/penulis/`,
   });
 
   items.push({
-    loc: `${baseUrl}/id/author/`,
+    loc: `${baseUrl}/en/author/`,
     lastmod: today,
     changefreq: 'weekly',
     priority: '0.8',
-    alternateEn: `${baseUrl}/author/`,
-    alternateId: `${baseUrl}/id/author/`,
+    alternateEn: `${baseUrl}/en/author/`,
+    alternateId: `${baseUrl}/penulis/`,
   });
 
-  // Portfolio Listing (English only - detail pages are deliberately excluded from sitemap)
+  // Portfolio Listing (Shared root)
   items.push({
     loc: `${baseUrl}/portfolio/`,
     lastmod: today,
@@ -82,21 +82,40 @@ export const GET: APIRoute = async ({ site }) => {
 
   // Category Listing
   items.push({
-    loc: `${baseUrl}/category/`,
+    loc: `${baseUrl}/kategori/`,
     lastmod: today,
     changefreq: 'weekly',
     priority: '0.8',
-    alternateEn: `${baseUrl}/category/`,
-    alternateId: `${baseUrl}/id/category/`,
+    alternateEn: `${baseUrl}/en/category/`,
+    alternateId: `${baseUrl}/kategori/`,
   });
 
   items.push({
-    loc: `${baseUrl}/id/category/`,
+    loc: `${baseUrl}/en/category/`,
     lastmod: today,
     changefreq: 'weekly',
     priority: '0.8',
-    alternateEn: `${baseUrl}/category/`,
-    alternateId: `${baseUrl}/id/category/`,
+    alternateEn: `${baseUrl}/en/category/`,
+    alternateId: `${baseUrl}/kategori/`,
+  });
+
+  // Free Tools / Lab
+  items.push({
+    loc: `${baseUrl}/tools/`,
+    lastmod: today,
+    changefreq: 'monthly',
+    priority: '0.7',
+    alternateEn: `${baseUrl}/en/tools/`,
+    alternateId: `${baseUrl}/tools/`,
+  });
+
+  items.push({
+    loc: `${baseUrl}/en/tools/`,
+    lastmod: today,
+    changefreq: 'monthly',
+    priority: '0.7',
+    alternateEn: `${baseUrl}/en/tools/`,
+    alternateId: `${baseUrl}/tools/`,
   });
 
   // 2. Pages Collection (e.g. /about/ and /id/tentang/)
@@ -115,12 +134,12 @@ export const GET: APIRoute = async ({ site }) => {
     const counterpartSlug = counterpart ? counterpart.data.custom_slug || counterpart.id.replace(/^id\//, '') : null;
 
     items.push({
-      loc: `${baseUrl}/${slug}/`,
+      loc: `${baseUrl}/en/${slug}/`,
       lastmod: today,
       changefreq: 'monthly',
       priority: '0.7',
-      alternateEn: `${baseUrl}/${slug}/`,
-      alternateId: counterpartSlug ? `${baseUrl}/id/${counterpartSlug}/` : undefined,
+      alternateEn: `${baseUrl}/en/${slug}/`,
+      alternateId: counterpartSlug ? `${baseUrl}/${counterpartSlug}/` : undefined,
     });
   }
 
@@ -135,12 +154,12 @@ export const GET: APIRoute = async ({ site }) => {
     const counterpartSlug = counterpart ? counterpart.data.custom_slug || counterpart.id.replace(/^en\//, '') : null;
 
     items.push({
-      loc: `${baseUrl}/id/${slug}/`,
+      loc: `${baseUrl}/${slug}/`,
       lastmod: today,
       changefreq: 'monthly',
       priority: '0.7',
-      alternateEn: counterpartSlug ? `${baseUrl}/${counterpartSlug}/` : undefined,
-      alternateId: `${baseUrl}/id/${slug}/`,
+      alternateEn: counterpartSlug ? `${baseUrl}/en/${counterpartSlug}/` : undefined,
+      alternateId: `${baseUrl}/${slug}/`,
     });
   }
 
@@ -161,12 +180,12 @@ export const GET: APIRoute = async ({ site }) => {
     const lastmod = (post.data.updatedDate || post.data.pubDate).toISOString().split('T')[0];
 
     items.push({
-      loc: `${baseUrl}/article/${slug}/`,
+      loc: `${baseUrl}/en/article/${slug}/`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.8',
-      alternateEn: `${baseUrl}/article/${slug}/`,
-      alternateId: counterpartSlug ? `${baseUrl}/id/article/${counterpartSlug}/` : undefined,
+      alternateEn: `${baseUrl}/en/article/${slug}/`,
+      alternateId: counterpartSlug ? `${baseUrl}/artikel/${counterpartSlug}/` : undefined,
     });
   }
 
@@ -182,12 +201,12 @@ export const GET: APIRoute = async ({ site }) => {
     const lastmod = (post.data.updatedDate || post.data.pubDate).toISOString().split('T')[0];
 
     items.push({
-      loc: `${baseUrl}/id/article/${slug}/`,
+      loc: `${baseUrl}/artikel/${slug}/`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.8',
-      alternateEn: counterpartSlug ? `${baseUrl}/article/${counterpartSlug}/` : undefined,
-      alternateId: `${baseUrl}/id/article/${slug}/`,
+      alternateEn: counterpartSlug ? `${baseUrl}/en/article/${counterpartSlug}/` : undefined,
+      alternateId: `${baseUrl}/artikel/${slug}/`,
     });
   }
 
@@ -235,12 +254,12 @@ export const GET: APIRoute = async ({ site }) => {
       : null;
 
     items.push({
-      loc: `${baseUrl}/category/${slug}/`,
+      loc: `${baseUrl}/en/category/${slug}/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.6',
-      alternateEn: `${baseUrl}/category/${slug}/`,
-      alternateId: counterpartSlug ? `${baseUrl}/id/category/${counterpartSlug}/` : undefined,
+      alternateEn: `${baseUrl}/en/category/${slug}/`,
+      alternateId: counterpartSlug ? `${baseUrl}/kategori/${counterpartSlug}/` : undefined,
     });
   }
 
@@ -257,12 +276,12 @@ export const GET: APIRoute = async ({ site }) => {
       : null;
 
     items.push({
-      loc: `${baseUrl}/id/category/${slug}/`,
+      loc: `${baseUrl}/kategori/${slug}/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.6',
-      alternateEn: counterpartSlug ? `${baseUrl}/category/${counterpartSlug}/` : undefined,
-      alternateId: `${baseUrl}/id/category/${slug}/`,
+      alternateEn: counterpartSlug ? `${baseUrl}/en/category/${counterpartSlug}/` : undefined,
+      alternateId: `${baseUrl}/kategori/${slug}/`,
     });
   }
 
@@ -284,12 +303,12 @@ export const GET: APIRoute = async ({ site }) => {
       : null;
 
     items.push({
-      loc: `${baseUrl}/author/${slug}/`,
+      loc: `${baseUrl}/en/author/${slug}/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.7',
-      alternateEn: `${baseUrl}/author/${slug}/`,
-      alternateId: counterpartSlug ? `${baseUrl}/id/author/${counterpartSlug}/` : undefined,
+      alternateEn: `${baseUrl}/en/author/${slug}/`,
+      alternateId: counterpartSlug ? `${baseUrl}/penulis/${counterpartSlug}/` : undefined,
     });
   }
 
@@ -306,12 +325,12 @@ export const GET: APIRoute = async ({ site }) => {
       : null;
 
     items.push({
-      loc: `${baseUrl}/id/author/${slug}/`,
+      loc: `${baseUrl}/penulis/${slug}/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.7',
-      alternateEn: counterpartSlug ? `${baseUrl}/author/${counterpartSlug}/` : undefined,
-      alternateId: `${baseUrl}/id/author/${slug}/`,
+      alternateEn: counterpartSlug ? `${baseUrl}/en/author/${counterpartSlug}/` : undefined,
+      alternateId: `${baseUrl}/penulis/${slug}/`,
     });
   }
 
@@ -328,8 +347,9 @@ ${items
     if (item.alternateId) {
       alternates.push(`    <xhtml:link rel="alternate" hreflang="id" href="${item.alternateId}" />`);
     }
-    if (item.alternateEn) {
-      alternates.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${item.alternateEn}" />`);
+    const xDefault = item.alternateId || item.alternateEn;
+    if (xDefault) {
+      alternates.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefault}" />`);
     }
 
     return `  <url>

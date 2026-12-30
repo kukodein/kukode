@@ -9,11 +9,11 @@ import ServiceTemplate from '../page-template/Service.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages', ({ id, data }) =>
-    id.startsWith('en/') && !data.draft
+    id.startsWith('id/') && !data.draft
   );
 
   return pages.map((page) => ({
-    params: { slug: page.data.custom_slug || page.data.slug_en || page.id.replace(/^en\//, '') },
+    params: { slug: page.data.custom_slug || page.data.slug_id || page.id.replace(/^id\//, '') },
     props: { page },
   }));
 }
@@ -21,21 +21,21 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const { Content } = await render(page);
 
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
-const slug = page.data.custom_slug || page.data.slug_en || page.id.replace(/^en\//, '');
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
+const slug = page.data.custom_slug || page.data.slug_id || page.id.replace(/^id\//, '');
 
-// Check for Indonesian counterpart (by translation_key or by base filename)
+// Check for English counterpart (by translation_key or by base filename)
 const allPages = await getCollection('pages', ({ data }) => !data.draft);
-const idCounterpart = allPages.find((p) => {
-  if (!p.id.startsWith('id/')) return false;
+const enCounterpart = allPages.find((p) => {
+  if (!p.id.startsWith('en/')) return false;
   if (page.data.translation_key && p.data.translation_key) {
     return p.data.translation_key === page.data.translation_key;
   }
-  return p.id === page.id.replace(/^en\//, 'id/');
+  return p.id === page.id.replace(/^id\//, 'en/');
 });
 
-const idSlug = idCounterpart ? (idCounterpart.data.custom_slug || idCounterpart.data.slug_id || idCounterpart.id.replace(/^id\//, '')) : null;
-const alternateIdUrl = idSlug ? `${site}/id/${idSlug}/` : undefined;
+const enSlug = enCounterpart ? (enCounterpart.data.custom_slug || enCounterpart.data.slug_en || enCounterpart.id.replace(/^en\//, '')) : null;
+const alternateEnUrl = enSlug ? `${site}/en/${enSlug}/` : undefined;
 
 // Page object and template resolution
 const pageObj = page.data.page || {};
@@ -64,9 +64,9 @@ const TemplateComponent = templateMap[template] || DefaultTemplate;
   title={`${seoTitle} | Kukode`}
   description={seoDesc}
   image={seoImage}
-  alternateEn={`${site}/${slug}/`}
-  alternateId={alternateIdUrl}
-  headerAlternateUrl={idSlug ? `/id/${idSlug}/` : '/id/'}
+  alternateEn={alternateEnUrl}
+  alternateId={`${site}/${slug}/`}
+  headerAlternateUrl={enSlug ? `/en/${enSlug}/` : '/en/'}
 >
   <TemplateComponent page={page} pageData={pageObj} contentHtml={contentHtml}>
     <Content />

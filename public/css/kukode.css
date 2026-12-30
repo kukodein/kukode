@@ -99,9 +99,12 @@ code, pre, .code-block, .kk-mono { font-family: var(--font-code) }
 .w-16px {width: 16px;}
 
 .btn { border-radius: 999px; font-weight: 500; padding: 0.62rem 1.4rem; transition: transform 0.15s ease, opacity 0.15s ease; }
+.btn-xs { padding: 0.5rem 1.25rem; font-size: 0.875rem; line-height: 1.25rem; }
 .btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--bs-primary); border-color: var(--bs-primary); }
+.btn-primary { position: relative; overflow: hidden; background: var(--bs-primary); border-color: var(--bs-primary); }
+.btn-primary::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: rgba(255, 255, 255, 0.18); transform: skewX(-20deg); transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
 .btn-primary:hover { opacity: 0.9; background: var(--bs-primary); border-color: var(--bs-primary); }
+.btn-primary:hover::after { left: 160%; }
 .btn-outline-kk { border: 1px solid var(--bs-border-color); color: var(--bs-body-color); background: transparent; }
 .btn-outline-kk:hover { border-color: var(--bs-primary); color: var(--bs-primary); }
 
@@ -199,7 +202,7 @@ article img { width: 100%; border-radius: 6px; }
 .kk-browser-bar { background: var(--kk-surface-2); padding: 0.5rem 0.8rem; display: flex; gap: 5px; }
 .kk-browser-bar span { width: 7px; height: 7px; border-radius: 50%; background: var(--bs-warning); display: inline-block; }
 .kk-browser-body { position: relative; overflow: hidden; border-radius: 11px; margin: 5px;}
-.kk-browser-body img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; }
+.kk-browser-body img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;}
 .kk-portfolio-card:hover img { transform: scale(1.04); }
 .kk-overlay { position: absolute; inset: 0; background: color-mix(in srgb, #000 55%, transparent); opacity: 0; transition: opacity 0.25s ease; display: flex; align-items: center; justify-content: center; }
 .kk-portfolio-card:hover .kk-overlay { opacity: 1; }

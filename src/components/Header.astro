@@ -7,7 +7,7 @@ interface Props {
 
 const { alternateUrl } = Astro.props;
 const currentPath = Astro.url.pathname;
-const currentLocale = Astro.currentLocale || 'en';
+const currentLocale = Astro.currentLocale || 'id';
 const isId = currentLocale === 'id';
 
 // Fetch site settings from CMS
@@ -27,9 +27,9 @@ const logoDark = siteSettings?.logo_dark || '/image/Logo-Kukode-Landscape-White.
 let langTogglePath = alternateUrl;
 if (!langTogglePath) {
   if (isId) {
-    langTogglePath = currentPath.replace(/^\/id(\/|$)/, '$1') || '/';
+    langTogglePath = `/en${currentPath.endsWith('/') ? currentPath : currentPath + '/'}`;
   } else {
-    langTogglePath = `/id${currentPath.endsWith('/') ? currentPath : currentPath + '/'}`;
+    langTogglePath = currentPath.replace(/^\/en(\/|$)/, '$1') || '/';
   }
 } else {
   // Normalize alternateUrl to root-relative path so navigation stays on current host
@@ -44,13 +44,13 @@ const langFlag = isId ? '🇮🇩' : '🇬🇧';
 const langTitle = isId ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
 
 // Navigation items
-const prefix = isId ? '/id' : '';
+const prefix = isId ? '' : '/en';
 const defaultNav = [
   { label: isId ? 'Layanan' : 'Services', url: `${prefix}/#services` },
   { label: isId ? 'Proses' : 'Process', url: `${prefix}/#process` },
   { label: isId ? 'Portofolio' : 'Portfolio', url: '/portfolio/' },
   { label: isId ? 'Harga' : 'Pricing', url: `${prefix}/#pricing` },
-  { label: 'Blog', url: `${prefix}/article/` },
+  { label: 'Blog', url: isId ? '/artikel/' : '/en/article/' },
   { label: 'FAQ', url: `${prefix}/#faq` },
 ];
 
@@ -66,7 +66,7 @@ const ctaUrl = siteSettings?.header_cta_url || `${prefix}/#contact`;
 <header class="kk-navbar-wrap px-2">
   <nav class="navbar navbar-expand-lg kk-navbar container p-1 p-lg-2">
     <div class="container-fluid px-2">
-      <a class="navbar-brand d-flex align-items-center gap-2" href={isId ? '/id/' : '/'}>
+      <a class="navbar-brand d-flex align-items-center gap-2" href={isId ? '/' : '/en/'}>
         <img src={logoLight} class="d-show-light d-none-dark" alt="Kukode" style="min-width: 32px" height="32px" width="101px" loading="lazy" />
         <img src={logoDark} class="d-show-dark d-none-light" alt="Kukode" style="min-width: 32px" height="32px" width="96px" loading="lazy" />
       </a>
@@ -90,7 +90,7 @@ const ctaUrl = siteSettings?.header_cta_url || `${prefix}/#contact`;
             </li>
           ))}
           <li class="nav-item ms-lg-2 mt-2 my-lg-0">
-            <a class="btn btn-primary btn-sm" href={ctaUrl}>{ctaText}</a>
+            <a class="btn btn-primary btn-xs" href={ctaUrl}>{ctaText}</a>
           </li>
           <li class="nav-item kk-lang-slot ms-lg-2 border-top border-lg-0 pt-3 pt-lg-0 justify-content-between d-none d-lg-flex">
             <a href={langTogglePath} class="kk-lang-toggle text-decoration-none" title={langTitle} data-astro-reload>{langFlag}</a>

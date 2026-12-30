@@ -3,26 +3,58 @@
   "logo_dark": "/image/Logo-Kukode-Landscape-White.png",
   "header_nav": [
     {
-      "label": "Service",
-      "url": "#"
+      "label": "Services",
+      "url": "/en/#services"
+    },
+    {
+      "label": "Process",
+      "url": "/en/#process"
     },
     {
       "label": "Portfolio",
       "url": "/portfolio/"
     },
     {
+      "label": "Pricing",
+      "url": "/en/#pricing"
+    },
+    {
       "label": "Blog",
-      "url": "/article/"
+      "url": "/en/article/"
+    },
+    {
+      "label": "FAQ",
+      "url": "/en/#faq"
     }
   ],
-  "header_cta_text": "Get a Quotes",
-  "header_cta_url": "/#contact",
+  "header_cta_text": "Get a Quote",
+  "header_cta_url": "/en/#contact",
   "footer_col_1": {
     "title": "Navigation",
     "items": [
       {
+        "label": "Services",
+        "url": "/en/#services"
+      },
+      {
+        "label": "Company Profile",
+        "url": "/en/company-profile-website/"
+      },
+      {
         "label": "Portfolio",
-        "url": "#"
+        "url": "/portfolio/"
+      },
+      {
+        "label": "Free Tools",
+        "url": "/en/tools/"
+      },
+      {
+        "label": "About",
+        "url": "/en/about/"
+      },
+      {
+        "label": "Terms & Conditions",
+        "url": "/en/terms/"
       }
     ]
   },
@@ -49,6 +81,10 @@
       {
         "label": "WhatsApp",
         "url": "https://wa.me/62853293353541"
+      },
+      {
+        "label": "Get a Quote",
+        "url": "/en/contact/"
       }
     ]
   },

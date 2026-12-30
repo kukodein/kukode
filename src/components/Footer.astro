@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 
-const currentLocale = Astro.currentLocale || 'en';
+const currentLocale = Astro.currentLocale || 'id';
 const isId = currentLocale === 'id';
-const prefix = isId ? '/id' : '';
+const prefix = isId ? '' : '/en';
 const currentYear = new Date().getFullYear();
 
 // Fetch site settings from CMS
@@ -34,7 +34,7 @@ const defaultCol1 = {
     { label: isId ? 'Layanan' : 'Services', url: `${prefix}/#services` },
     { label: isId ? 'Portofolio' : 'Portfolio', url: '/portfolio/' },
     { label: isId ? 'Harga' : 'Pricing', url: `${prefix}/#pricing` },
-    { label: isId ? 'Tentang' : 'About', url: isId ? '/id/tentang/' : '/about/' },
+    { label: isId ? 'Tentang' : 'About', url: isId ? '/tentang/' : '/en/about/' },
   ],
 };
 

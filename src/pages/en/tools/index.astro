@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { labTools } from '../../../data/tools';
+
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
+const currentUrl = `${site}/en/tools/`;
+const alternateIdUrl = `${site}/tools/`;
+
+const title = 'Free Web Tools & Experiments | Kukode';
+const description =
+  'A collection of free, lightweight web utilities built by Kukode Lab: Invoice Generator, Font Previewer, Thread Splitter, Convert Case, and more.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={currentUrl}
+  alternateEn={currentUrl}
+  alternateId={alternateIdUrl}
+  headerAlternateUrl="/tools/"
+>
+  <main class="kk-template-page">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <nav class="kk-badge-pill kk-breadcrumb-nav mb-2" aria-label="breadcrumb">
+          <span class="kk-dot"></span>
+          <a href="/en/" class="text-decoration-none">Home</a>
+          <span class="mx-1 text-muted-kk">/</span>
+          <span class="text-muted-kk">Free Tools</span>
+        </nav>
+        <h1 class="mb-3">Free Web Tools &amp; Lab</h1>
+        <p class="text-muted-kk mx-auto" style="max-width: 600px;">
+          A collection of fast, free web utilities we built to streamline everyday design, writing, and business workflows.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {labTools.map((tool) => (
+          <div class="col-md-6 col-lg-4">
+            <article class="kk-card p-3 h-100 d-flex flex-column">
+              <a href={tool.url} target="_blank" rel="noopener noreferrer" class="text-decoration-none text-reset d-flex flex-column h-100">
+                <div class="mb-3 overflow-hidden rounded-3 border bg-light">
+                  <img
+                    src={tool.image}
+                    alt={tool.title}
+                    class="img-fluid w-100 aspect-ratio-16-9"
+                    style="object-fit: cover; object-position: top;"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h2 class="h5 font-heading fw-bold mb-0">{tool.title}</h2>
+                  <span class="badge text-bg-light border text-muted-kk fw-normal">{tool.category}</span>
+                </div>
+                <p class="text-muted-kk small mb-3 flex-grow-1">{tool.descriptionEn}</p>
+                <span class="text-primary small fw-semibold mt-auto">Open Tool &rarr;</span>
+              </a>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -2,15 +2,17 @@ backend:
   name: github
   repo: kukodein/kukode
   branch: main
+  base_url: https://kukode.id
+  auth_endpoint: auth
 local_backend: true
 media_folder: public/image
 public_folder: /image
 i18n:
   structure: multiple_folders
   locales:
-  - en
   - id
-  default_locale: en
+  - en
+  default_locale: id
 collections:
 - name: pages
   label: Pages

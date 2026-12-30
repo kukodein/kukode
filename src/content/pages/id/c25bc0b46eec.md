@@ -10,19 +10,21 @@ page:
   template: default
   title: Kebijakan Privasi
   content: |-
-    Di Kukode, accessible from  [http://localhost:9999/kukode-prod](http://localhost:9999/kukode-prod), one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Kukode and how we use it.
+    Di Kukode, yang dapat diakses melalui [https://kukode.id](https://kukode.id), salah satu prioritas utama kami adalah menjaga privasi setiap pengunjung. Dokumen Kebijakan Privasi ini menjelaskan jenis informasi yang dikumpulkan dan dicatat oleh Kukode serta bagaimana kami menggunakannya.
 
-    If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us.
+    Jika Anda memiliki pertanyaan tambahan atau membutuhkan informasi lebih lanjut mengenai Kebijakan Privasi kami, jangan ragu untuk menghubungi kami.
 
-    ## Log Files
+    ## File Log (Log Files)
 
-    Kukode follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services’ analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users’ movement on the website, and gathering demographic information.
+    Kukode mengikuti prosedur standar penggunaan file log. File ini mencatat pengunjung saat mengakses situs web, yang merupakan bagian dari analitik layanan hosting. Informasi yang dikumpulkan meliputi alamat IP (*Internet Protocol*), jenis browser, penyedia layanan internet (ISP), cap waktu (*date/time stamp*), halaman rujukan/keluar (*referring/exit pages*), serta jumlah klik. Data ini tidak terhubung dengan informasi pribadi yang dapat mengidentifikasi individu secara langsung, dan hanya digunakan untuk menganalisis tren, mengelola situs, serta mengumpulkan informasi demografis secara agregat.
 
-    ## Cookies and Web Beacons
+    ## Cookie dan Web Beacon
 
-    Like any other website, Kukode uses “cookies”. These cookies are used to store information including visitors’ preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users’ experience by customizing our web page content based on visitors’ browser type and/or other information.
+    Sebagaimana situs web modern pada umumnya, Kukode menggunakan "cookie". Cookie digunakan untuk menyimpan preferensi pengunjung serta informasi halaman yang diakses, guna mengoptimalkan pengalaman pengguna berdasarkan jenis browser dan preferensi tampilan Anda.
 
-    ## Privacy Policies
+    ## Kebijakan Privasi Pihak Ketiga
+
+    Kebijakan Privasi Kukode tidak berlaku bagi pengiklan atau situs web eksternal lainnya yang tertaut dari halaman kami. Kami menyarankan Anda untuk membaca kebijakan privasi masing-masing layanan pihak ketiga tersebut apabila Anda mengakses tautan eksternal.
   seo:
     meta_description: ''
     meta_title: ''

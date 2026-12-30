@@ -1,35 +1,30 @@
 ---
-title: "Project Four - DailyInsight Portal"
-custom_slug: "project-four"
-category: "Blog"
-client: "Insight Media Group"
-year: "2024"
-description: "Content-driven publishing platform engineered for fast reading experiences, clean typography, and SEO supremacy."
-image: "https://picsum.photos/600/400?44"
+title: "Kukode — Tech Website, CMS & Analytics"
+custom_slug: "kukode"
+category: "Company Profile"
+client: "Kukode Digital Technology"
+year: "2026"
+description: "Built, managed content, and implemented comprehensive analytics tracking for a tech publication and agency website using AstroJS, Sveltia CMS, and Google Analytics 4."
+image: "/image/portfolio/kukode.webp"
 gallery:
-  - image: "https://picsum.photos/1200/800?110"
-    caption: "Editorial Typography & Featured Publication Feed"
-  - image: "https://picsum.photos/1200/800?111"
-    caption: "Sub-Second Article Reading Mode with Social Sharing"
-  - image: "https://picsum.photos/1200/800?112"
-    caption: "Curated Category Discovery & Author Profiles"
-live_url: "https://example.com/dailyinsight"
+  - image: "/image/portfolio/kukode.webp"
+    caption: "Kukode Modern Agency & Blog Platform"
+live_url: "https://kukode.id"
 tools:
-  - Astro
-  - Markdown
-  - GLightbox
-  - Schema.org
+  - AstroJS
+  - Bootstrap 5
+  - Sveltia CMS
+  - GA4
 featured: true
 draft: false
 ---
 
 ## Overview
 
-DailyInsight is a digital media outlet that publishes daily thought leadership articles on business, technology, and design trends.
+Kukode was engineered as a sub-second static agency and publication platform with bilingual support (Indonesian & English), Git-based headless CMS, and automated SEO architecture.
 
-## Key Deliverables
+## Scope of Work
 
-- Ultra-clean reader mode with customizable light/dark themes.
-- Automatic table of contents and reading progress indicators.
-- Comprehensive Article and Breadcrumb structured data for Google Discover and News indexing.
-
+- **Static-First Architecture**: Built with AstroJS for near-instant load times and high Core Web Vitals scores.
+- **Headless CMS**: Integrated Sveltia CMS for effortless bilingual content management across pages, blog posts, and portfolios.
+- **Technical SEO & Analytics**: Structured JSON-LD schema, XML/XSL sitemaps, hreflang tags, and GA4 event tracking.
