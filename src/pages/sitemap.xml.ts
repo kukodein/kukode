@@ -99,6 +99,25 @@ export const GET: APIRoute = async ({ site }) => {
     alternateId: `${baseUrl}/kategori/`,
   });
 
+  // Free Tools / Lab
+  items.push({
+    loc: `${baseUrl}/tools/`,
+    lastmod: today,
+    changefreq: 'monthly',
+    priority: '0.7',
+    alternateEn: `${baseUrl}/en/tools/`,
+    alternateId: `${baseUrl}/tools/`,
+  });
+
+  items.push({
+    loc: `${baseUrl}/en/tools/`,
+    lastmod: today,
+    changefreq: 'monthly',
+    priority: '0.7',
+    alternateEn: `${baseUrl}/en/tools/`,
+    alternateId: `${baseUrl}/tools/`,
+  });
+
   // 2. Pages Collection (e.g. /about/ and /id/tentang/)
   const allPages = await getCollection('pages', ({ data }) => !data.draft);
   const enPages = allPages.filter((p) => p.id.startsWith('en/'));

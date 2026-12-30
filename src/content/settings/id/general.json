@@ -37,16 +37,24 @@
         "url": "/#services"
       },
       {
+        "label": "Company Profile",
+        "url": "/jasa-pembuatan-website-company-profile/"
+      },
+      {
         "label": "Portofolio",
         "url": "/portfolio/"
       },
       {
-        "label": "Harga",
-        "url": "/#pricing"
+        "label": "Free Tools",
+        "url": "/tools/"
       },
       {
         "label": "Tentang",
         "url": "/tentang/"
+      },
+      {
+        "label": "Syarat & Ketentuan",
+        "url": "/syarat-ketentuan/"
       }
     ]
   },
@@ -76,7 +84,7 @@
       },
       {
         "label": "Konsultasi Proyek",
-        "url": "/#contact"
+        "url": "/kontak/"
       }
     ]
   },

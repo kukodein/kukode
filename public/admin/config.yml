@@ -2,6 +2,8 @@ backend:
   name: github
   repo: kukodein/kukode
   branch: main
+  base_url: https://kukode.id
+  auth_endpoint: auth
 local_backend: true
 media_folder: public/image
 public_folder: /image
