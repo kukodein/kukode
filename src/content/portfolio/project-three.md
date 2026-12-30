@@ -1,35 +1,30 @@
 ---
-title: "Project Three - NovaSaaS Landing"
-custom_slug: "project-three"
-category: "Landing Page"
-client: "Nova Analytics"
+title: "Muslim United App — Santri Monitoring System"
+custom_slug: "muslim-united"
+category: "Web App"
+client: "Muslim United"
 year: "2024"
-description: "High-converting B2B SaaS landing page focused on product feature demonstrations and free trial signups."
-image: "https://picsum.photos/600/400?43"
+description: "Developed a robust web application for tracking and reporting student (santri) activities, attendance, and educational progress using PHP with the CodeIgniter framework and MySQL database."
+image: "/image/portfolio/muslim-united.webp"
 gallery:
-  - image: "https://picsum.photos/1200/800?107"
-    caption: "High-Converting B2B Hero Section & Call to Action"
-  - image: "https://picsum.photos/1200/800?108"
-    caption: "Interactive Predictive Analytics Feature Walkthrough"
-  - image: "https://picsum.photos/1200/800?109"
-    caption: "Transparent Pricing Tiers & Enterprise FAQ"
-live_url: "https://example.com/novasaas"
+  - image: "/image/portfolio/muslim-united.webp"
+    caption: "Muslim United Web Application Dashboard"
+live_url: ""
 tools:
-  - Astro
-  - Figma
-  - SCSS
-  - Analytics API
+  - PHP
+  - CodeIgniter
+  - MySQL
+  - AdminLTE
 featured: true
 draft: false
 ---
 
 ## Overview
 
-Nova Analytics developed an AI-powered revenue forecasting tool and needed a punchy, persuasive landing page for their product launch campaign.
+Muslim United needed an internal web application to centralize student (santri) activity tracking, attendance records, and educational progress reporting.
 
-## The Approach
+## Scope of Work
 
-- Clean interactive product previews highlighting core workflows.
-- Social proof elements prominently placed to build trust with enterprise buyers.
-- Optimized signup flow reducing friction from initial click to trial activation.
-
+- **Custom Backend & Database**: Built structured data models in MySQL with PHP CodeIgniter for reliable daily operations.
+- **Admin Dashboard**: Implemented a clean AdminLTE interface for teachers and administrators to record and review reports efficiently.
+- **QA & Reliability**: Tested core workflows thoroughly to ensure accurate attendance and progress reporting.

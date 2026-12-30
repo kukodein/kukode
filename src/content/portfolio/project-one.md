@@ -1,49 +1,29 @@
 ---
-title: "Project One - TechCorp Global"
-custom_slug: "project-one"
+title: "Unggulan Education — Educational Platform"
+custom_slug: "unggulan-education"
 category: "Company Profile"
-client: "TechCorp Global Inc."
+client: "Unggulan Education"
 year: "2025"
-description: "A high-performance corporate website designed to establish authority and generate qualified enterprise leads."
-image: "https://picsum.photos/600/400?41"
+description: "Built and designed an educational website from the initial planning and UI phase to full production release utilizing the WordPress CMS ecosystem."
+image: "/image/portfolio/unggulan-education.webp"
 gallery:
-  - image: "https://picsum.photos/1200/800?101"
-    caption: "Homepage Hero & Value Proposition Layout"
-  - image: "https://picsum.photos/1200/800?102"
-    caption: "Interactive Solutions Grid & Case Studies"
-  - image: "https://picsum.photos/1200/800?103"
-    caption: "Mobile Responsive Navigation & Lead Capture Form"
-live_url: "https://example.com/techcorp"
+  - image: "/image/portfolio/unggulan-education.webp"
+    caption: "Unggulan Education Homepage & Program Overview"
+live_url: "https://unggulaneducation.com"
 tools:
-  - Astro
-  - Bootstrap 5
-  - TypeScript
-  - Sveltia CMS
+  - WordPress
+  - Elementor
+  - SEO Optimization
 featured: true
 draft: false
 ---
 
 ## Overview
 
-TechCorp needed a complete revamp of their outdated corporate website. Their existing platform was slow, difficult to update, and failed to reflect their position as an industry leader in enterprise cloud solutions.
+Unggulan Education needed a trustworthy, easy-to-navigate educational platform to present their programs, curriculum details, and registration flow to prospective students and parents.
 
-## The Challenge
+## Scope of Work
 
-- **Slow load times**: The previous CMS had bloated scripts resulting in an average page load of over 4.5 seconds.
-- **Low conversion rate**: Visitors found it difficult to understand the complex service offerings and schedule consultations.
-- **Content management bottleneck**: Marketing team had to rely on engineers for even simple copy edits.
-
-## The Solution
-
-We built a blazing-fast, static website powered by modern web technologies and an intuitive headless Git-based CMS.
-
-1. **Lightweight architecture**: We eliminated unnecessary dependencies, delivering sub-second page loads globally.
-2. **Interactive solution finder**: Potential clients can easily navigate services tailored to their specific industry needs.
-3. **Streamlined editorial workflow**: Sveltia CMS enables the marketing team to publish case studies and news directly with instant previews.
-
-## Results & Impact
-
-- **99/100** Google PageSpeed score on mobile and desktop.
-- **+145%** increase in qualified contact inquiries within the first 60 days.
-- **Zero server maintenance** overhead with modern static hosting.
-
+- **Planning & UI Design**: Structured page hierarchy and clear program presentation from initial wireframe to final visual layout.
+- **WordPress Implementation**: Built with WordPress and Elementor so the internal team can update programs and announcements independently.
+- **SEO & Speed Optimization**: Configured on-page SEO structure, metadata, and clean asset loading for strong search visibility.

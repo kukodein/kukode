@@ -10,9 +10,9 @@ hero:
   title: We build websites that genuinely work for your business.
   description: Not just good-looking — every site we build is fast, professional, and designed to convert. You talk directly to the developer, to Us, Kukode. No middlemen, no guesswork.
   cta_text: Get a Quote
-  cta_link: /contact
+  cta_link: /en/contact/
   secondary_cta_text: See Our Work
-  secondary_cta_link: /portfolio
+  secondary_cta_link: /portfolio/
   image: /image/en-home-section-hero.png
   stat_1: ⚡ 98/100 average site speed score
   stat_2: 🔍 Built SEO-ready from day one
@@ -28,6 +28,7 @@ marquee:
     - Toko Online
     - Redesign Website
     - WordPress
+    - AstroJS
     - Next.js
     - UI/UX Figma
     - WooCommerce
@@ -35,7 +36,7 @@ marquee:
     - Mobile First
 numbers:
   items:
-    - number: 120+
+    - number: 10+
       label: Websites launched
     - number: '98'
       label: Avg. site speed score
@@ -50,7 +51,7 @@ about:
   p2: Indonesia-based, remote-ready, and fully committed to every project. You deal directly with Us — the person designing, coding, and delivering your site. No sales reps. No account managers. No end-of-project surprises.
   image: /image/en-home-section-tentang.png
   cta_text: Learn more about us
-  cta_link: /about/
+  cta_link: /en/about/
 services:
   eyebrow: Services
   heading: What can We help you with your business?
@@ -103,41 +104,41 @@ process:
       title: Development
       description: We build the real thing — fast, responsive, and ready for search engines.
     - step_number: '4'
-      title: Testing & Review
-      description: We test across devices, check page speed and SEO, then walk through it with you.
+      title: QA Testing & UAT
+      description: We run thorough cross-device QA checks, verify speed and SEO, and walk through UAT together before launch.
     - step_number: '5'
-      title: Launch & Support
-      description: Your site goes live, and we stay on to handle anything that comes up.
+      title: Launch & User Guide
+      description: Your site goes live complete with a handover user guide, and we remain available for post-launch support.
 portfolio:
   eyebrow: Our Work
   heading: Work that speaks for itself.
   cta_text: See All Projects
   cta_link: /portfolio/
   items:
-    - title: Project One
-      category: Company Profile
-      image: https://picsum.photos/600/400?41
-      link: '#'
-    - title: Project Two
+    - title: Unggulan Education
+      category: Educational Platform
+      image: /image/portfolio/unggulan-education.webp
+      link: /portfolio/unggulan-education/
+    - title: Nangomahku
+      category: Maintenance & SEO
+      image: /image/portfolio/nangomahku.webp
+      link: /portfolio/nangomahku/
+    - title: Muslim United App
+      category: Web Application
+      image: /image/portfolio/muslim-united.webp
+      link: /portfolio/muslim-united/
+    - title: Kukode Digital Technology
+      category: Website & CMS
+      image: /image/portfolio/kukode.webp
+      link: /portfolio/kukode/
+    - title: Wacanen
       category: E-Commerce
-      image: https://picsum.photos/600/400?42
-      link: '#'
-    - title: Project Three
-      category: Landing Page
-      image: https://picsum.photos/600/400?43
-      link: '#'
-    - title: Project Four
-      category: Blog
-      image: https://picsum.photos/600/400?44
-      link: '#'
-    - title: Project Five
-      category: Portfolio
-      image: https://picsum.photos/600/400?45
-      link: '#'
-    - title: Project Six
-      category: Web App
-      image: https://picsum.photos/600/400?46
-      link: '#'
+      image: /image/portfolio/wacanen.webp
+      link: /portfolio/wacanen/
+    - title: Novellain
+      category: Web Application
+      image: /image/portfolio/novellain.webp
+      link: /portfolio/novellain/
 stack:
   eyebrow: Tech Stack
   heading: Built with the right tools.
@@ -182,22 +183,22 @@ testimonials:
   eyebrow: Testimonials
   heading: Straight from the people we've worked with.
   items:
-    - quote: Our new site loads in under a second and our inquiries doubled in the first month.
+    - quote: Smooth workflow from initial mockup to launch. Our new site feels noticeably faster on mobile and our team can update content without relying on external help.
+      icon: 👨‍🏫
+      name: Hendra Kusuma
+      role: Program Manager, Education Platform
+    - quote: Their proactive maintenance and performance optimization kept our WordPress site fast, secure, and completely issue-free.
+      icon: 👩‍💼
+      name: Nadia Rahmawati
+      role: Operations Lead, Property & Interior
+    - quote: Talking directly to the developer made every revision effortless. They explained technical choices clearly instead of burying us in jargon.
       icon: 👨‍💼
-      name: Budi Santoso
-      role: CEO, Company A
-    - quote: I can update the site myself without calling anyone — that alone was worth it.
-      icon: 👩
-      name: Sari Dewi
-      role: Owner, Store B
-    - quote: They actually explained what they were doing instead of just sending invoices.
-      icon: 👨‍⚕️
-      name: Andi Wijaya
-      role: Marketing, Startup C
-    - quote: Finally a website that looks like it belongs to 2026, not 2015
-      icon: 👩
-      name: Rina Putri
-      role: Founder, Brand D
+      name: Rizky Pratama
+      role: Founder, Local Fashion Brand
+    - quote: Every feature was tested together before go-live, and they even provided a clear user guide so our staff could operate it right away.
+      icon: 👩‍💻
+      name: Dian Permatasari
+      role: Coordinator, Educational Institution
 why_us:
   eyebrow: Why Kukode
   heading: Here's what makes us genuinely different.
@@ -233,49 +234,50 @@ why_us:
 pricing:
   eyebrow: Pricing
   heading: An investment that actually makes sense.
-  description: No project is too small or too large. Everything is tailored to what you actually need.
+  description: Starting prices tailored to your project scope (domain & hosting billed separately, optional setup assistance included).
   plans:
     - name: Starter
       is_popular: false
       badge: ''
-      price: IDR 800K
-      approx: ≈ USD 50 / project
+      price: IDR 1M
+      approx: Starting from · ≈ USD 60 / project
       description: For businesses just stepping into the digital world.
       features:
         - Single-page landing page
         - Fully responsive design
         - WhatsApp button & contact form
         - Figma mockup before coding
+        - Basic QA testing before launch
         - Delivered in 3–5 working days
       cta_text: Let's Talk
       cta_link: '#contact'
     - name: Professional
       is_popular: true
       badge: Most popular
-      price: IDR 1.5M
-      approx: ≈ USD 95 / project
+      price: IDR 3M
+      approx: Starting from · ≈ USD 185 / project
       description: For businesses that want to look the part and win client trust.
       features:
         - 4–6 page company profile
         - Figma mockup + design revisions
-        - Basic on-page SEO setup
-        - Google Analytics configured
-        - Open revisions within scope
-        - Delivered in 7–10 working days
+        - Self-managed CMS (WordPress / Sveltia CMS)
+        - On-page SEO setup & Google Analytics
+        - Cross-device QA, UAT & user guide
+        - Delivered in 7–14 working days
       cta_text: Choose This Plan
       cta_link: '#contact'
     - name: E-Commerce
       is_popular: false
       badge: ''
-      price: IDR 2.5M
-      approx: ≈ USD 158 / project
+      price: IDR 5M
+      approx: Starting from · ≈ USD 310 / project
       description: For businesses ready to sell online — commission-free.
       features:
-        - Full WooCommerce store setup
+        - Full online store setup (WooCommerce / Custom)
         - Product catalog & inventory management
-        - Payment gateway integration
+        - Payment gateway integration (Midtrans / Xendit)
         - Automatic shipping calculator
-        - Admin panel training included
+        - Checkout flow QA testing & admin guide
       cta_text: Let's Talk
       cta_link: '#contact'
 faq:
@@ -306,7 +308,7 @@ cta:
   heading: Ready to go? Let's have a chat first.
   description: Free consultation, no pressure. Tell me about your business and I'll figure out the best path forward together.
   primary_text: Get a Quote
-  primary_link: /contact/
+  primary_link: /en/contact/
   secondary_text: Chat on WhatsApp
   secondary_link: https://wa.me/62853293353541
 ---

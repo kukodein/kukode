@@ -10,9 +10,9 @@ hero:
   title: Kami membangun website yang benar-benar bekerja untuk bisnis Anda.
   description: Bukan sekadar tampilan menarik — setiap website yang kami buat cepat, profesional, dan dirancang untuk mengonversi. Anda berkomunikasi langsung dengan developer, dengan Kami, Kukode. Tanpa perantara, tanpa tebak-tebakan.
   cta_text: Hubungi Kami
-  cta_link: /contact
+  cta_link: /kontak/
   secondary_cta_text: Lihat Karya Kami
-  secondary_cta_link: /portfolio
+  secondary_cta_link: /portfolio/
   image: /image/en-home-section-hero.png
   stat_1: ⚡ Skor kecepatan rata-rata 98/100
   stat_2: 🔍 SEO-ready sejak hari pertama
@@ -24,6 +24,7 @@ marquee:
     - Toko Online
     - Redesign Website
     - WordPress
+    - AstroJS
     - Next.js
     - UI/UX Figma
     - WooCommerce
@@ -31,7 +32,7 @@ marquee:
     - Mobile First
 numbers:
   items:
-    - number: 120+
+    - number: 10+
       label: Website diluncurkan
     - number: '98'
       label: Rata-rata skor kecepatan
@@ -46,7 +47,7 @@ about:
   p2: Berbasis di Indonesia, siap kerja remote, dan berkomitmen penuh pada setiap proyek. Anda berhubungan langsung dengan Kami — pihak yang merancang, mengode, dan menyelesaikan situs Anda. Tanpa sales rep. Tanpa account manager. Tanpa kejutan di akhir proyek.
   image: /image/en-home-section-tentang.png
   cta_text: Pelajari lebih lanjut tentang kami
-  cta_link: /about/
+  cta_link: /tentang/
 services:
   eyebrow: Layanan
   heading: Apa yang bisa Kami bantu untuk bisnis Anda?
@@ -99,41 +100,41 @@ process:
       title: Pengembangan Kode
       description: Kami membangun situs nyata — cepat, responsif, dan siap untuk mesin pencari.
     - step_number: '4'
-      title: Pengujian & Review
-      description: Kami menguji di berbagai perangkat, memeriksa kecepatan dan SEO, lalu mendemonstrasikannya bersama Anda.
+      title: Pengujian QA & UAT
+      description: Kami melakukan pengujian QA menyeluruh di berbagai perangkat, memeriksa kecepatan & SEO, lalu demo UAT bersama Anda sebelum rilis.
     - step_number: '5'
-      title: Peluncuran & Dukungan
-      description: Situs Anda online, dan kami tetap siap membantu menangani kebutuhan selanjutnya.
+      title: Peluncuran & Panduan
+      description: Situs Anda online lengkap dengan panduan penggunaan, dan kami tetap siap membantu kebutuhan pasca-rilis.
 portfolio:
   eyebrow: Karya Kami
   heading: Hasil karya yang berbicara sendiri.
   cta_text: Lihat Semua Proyek
   cta_link: /portfolio/
   items:
-    - title: Proyek Satu
-      category: Profil Perusahaan
-      image: https://picsum.photos/600/400?41
-      link: '#'
-    - title: Proyek Dua
-      category: E-Commerce
-      image: https://picsum.photos/600/400?42
-      link: '#'
-    - title: Proyek Tiga
-      category: Landing Page
-      image: https://picsum.photos/600/400?43
-      link: '#'
-    - title: Proyek Empat
-      category: Blog
-      image: https://picsum.photos/600/400?44
-      link: '#'
-    - title: Proyek Lima
-      category: Portofolio
-      image: https://picsum.photos/600/400?45
-      link: '#'
-    - title: Proyek Enam
+    - title: Unggulan Education
+      category: Platform Edukasi
+      image: /image/portfolio/unggulan-education.webp
+      link: /portfolio/unggulan-education/
+    - title: Nangomahku
+      category: Maintenance & SEO
+      image: /image/portfolio/nangomahku.webp
+      link: /portfolio/nangomahku/
+    - title: Muslim United App
       category: Aplikasi Web
-      image: https://picsum.photos/600/400?46
-      link: '#'
+      image: /image/portfolio/muslim-united.webp
+      link: /portfolio/muslim-united/
+    - title: Kukode Digital Technology
+      category: Website & CMS
+      image: /image/portfolio/kukode.webp
+      link: /portfolio/kukode/
+    - title: Wacanen
+      category: E-Commerce
+      image: /image/portfolio/wacanen.webp
+      link: /portfolio/wacanen/
+    - title: Novellain
+      category: Aplikasi Web
+      image: /image/portfolio/novellain.webp
+      link: /portfolio/novellain/
 stack:
   eyebrow: Tech Stack
   heading: Dibangun dengan teknologi yang tepat.
@@ -146,9 +147,11 @@ stack:
         - JavaScript
         - Tailwind CSS
         - Next.js
+        - AstroJS
     - name: Backend & CMS
       tools:
         - WordPress
+        - Sveltia CMS
         - Elementor Pro
         - WooCommerce
         - PHP 8
@@ -178,22 +181,22 @@ testimonials:
   eyebrow: Testimoni
   heading: Langsung dari orang-orang yang telah bekerja sama dengan kami.
   items:
-    - quote: Website baru kami memuat kurang dari satu detik dan pertanyaan masuk meningkat dua kali lipat di bulan pertama.
+    - quote: Prosesnya rapi dari awal desain sampai rilis. Website baru kami terasa jauh lebih cepat di HP dan tim kami bisa update konten sendiri tanpa kendala.
+      icon: 👨‍🏫
+      name: Hendra Kusuma
+      role: Pengelola Program, Lembaga Edukasi
+    - quote: Sangat terbantu dengan pengecekan bug dan maintenance rutinnya. Website tetap aman, stabil, dan skor kecepatannya naik signifikan.
+      icon: 👩‍💼
+      name: Nadia Rahmawati
+      role: Operasional, Bisnis Properti & Interior
+    - quote: Komunikasi langsung ke developer bikin revisi jauh lebih cepat nyambung. Penjelasan teknisnya juga mudah dipahami oleh tim non-IT.
       icon: 👨‍💼
-      name: Budi Santoso
-      role: CEO, Perusahaan A
-    - quote: Saya bisa memperbarui website sendiri tanpa harus memanggil orang lain — itu saja sudah sangat berharga.
-      icon: 👩
-      name: Sari Dewi
-      role: Pemilik, Toko B
-    - quote: Mereka benar-benar menjelaskan apa yang sedang dikerjakan daripada hanya sekadar mengirim tagihan.
-      icon: 👨‍⚕️
-      name: Andi Wijaya
-      role: Marketing, Startup C
-    - quote: Akhirnya kami punya website yang terlihat seperti milik tahun 2026, bukan tahun 2015.
-      icon: 👩
-      name: Rina Putri
-      role: Pendiri, Brand D
+      name: Rizky Pratama
+      role: Founder, Brand Fashion Lokal
+    - quote: Sebelum live benar-benar dites bersama fitur per fitur, bahkan dibuatkan panduan pakainya. Jadi tim kami langsung siap pakai setelah serah terima.
+      icon: 👩‍💻
+      name: Dian Permatasari
+      role: Admin & Koordinator, Yayasan Pendidikan
 why_us:
   eyebrow: Mengapa Kukode
   heading: Inilah yang membuat kami benar-benar berbeda.
@@ -229,49 +232,50 @@ why_us:
 pricing:
   eyebrow: Harga
   heading: Investasi yang benar-benar masuk akal.
-  description: Tidak ada proyek yang terlalu kecil atau terlalu besar. Semua disesuaikan dengan kebutuhan nyata Anda.
+  description: Harga mulai dari nominal berikut sesuai kebutuhan proyek (belum termasuk domain & hosting, opsional dibantu setup).
   plans:
     - name: Starter
       is_popular: false
       badge: ''
-      price: IDR 800K
-      approx: ≈ USD 50 / proyek
+      price: Rp 1 Juta
+      approx: Mulai dari · ≈ USD 60 / proyek
       description: Untuk bisnis yang baru memulai langkah di dunia digital.
       features:
         - Halaman tunggal landing page
         - Desain responsif penuh
         - Tombol WhatsApp & formulir kontak
         - Mockup Figma sebelum koding
+        - Pengujian QA dasar sebelum rilis
         - Selesai dalam 3–5 hari kerja
       cta_text: Konsultasi Sekarang
       cta_link: '#contact'
     - name: Professional
       is_popular: true
       badge: Paling populer
-      price: IDR 1.5M
-      approx: ≈ USD 95 / proyek
+      price: Rp 3 Juta
+      approx: Mulai dari · ≈ USD 185 / proyek
       description: Untuk bisnis yang ingin tampil profesional dan membangun kepercayaan klien.
       features:
         - 4–6 halaman profil perusahaan
         - Mockup Figma + revisi desain
-        - Setup dasar SEO on-page
-        - Konfigurasi Google Analytics
-        - Revisi terbuka sesuai ruang lingkup
-        - Selesai dalam 7–10 hari kerja
+        - CMS mandiri (WordPress / Sveltia CMS)
+        - Setup SEO on-page & Google Analytics
+        - Pengujian QA & UAT + panduan penggunaan
+        - Selesai dalam 7–14 hari kerja
       cta_text: Pilih Paket Ini
       cta_link: '#contact'
     - name: E-Commerce
       is_popular: false
       badge: ''
-      price: IDR 2.5M
-      approx: ≈ USD 158 / proyek
+      price: Rp 5 Juta
+      approx: Mulai dari · ≈ USD 310 / proyek
       description: Untuk bisnis yang siap berjualan online — tanpa potongan komisi.
       features:
-        - Setup toko WooCommerce lengkap
+        - Setup toko online lengkap (WooCommerce / Custom)
         - Manajemen katalog & inventaris produk
-        - Integrasi payment gateway
+        - Integrasi payment gateway (Midtrans / Xendit)
         - Kalkulator ongkir otomatis
-        - Termasuk pelatihan panel admin
+        - Pengujian QA alur transaksi & panduan admin
       cta_text: Konsultasi Sekarang
       cta_link: '#contact'
 faq:
@@ -302,7 +306,7 @@ cta:
   heading: Siap memulai? Mari ngobrol terlebih dahulu.
   description: Konsultasi gratis tanpa paksaan. Ceritakan bisnis Anda dan kami akan mencarikan solusi terbaik bersama.
   primary_text: Hubungi Kami
-  primary_link: /contact/
+  primary_link: /kontak/
   secondary_text: Chat WhatsApp
   secondary_link: https://wa.me/62853293353541
 ---

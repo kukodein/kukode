@@ -10,7 +10,7 @@ page:
   template: default
   title: Privacy Policy
   content: |-
-    At Kukode, accessible from  [http://localhost:9999/kukode-prod](http://localhost:9999/kukode-prod), one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Kukode and how we use it.
+    At Kukode, accessible from [https://kukode.id](https://kukode.id), one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Kukode and how we use it.
 
     If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us.
 

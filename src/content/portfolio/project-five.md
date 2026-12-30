@@ -1,38 +1,27 @@
 ---
-title: Project Five - Studio Arch
-custom_slug: project-five
-category: Portfolio
-client: Studio Arch Architects
-year: '2024'
-description: Minimalist visual portfolio showcasing architectural projects with immersive imagery and subtle transitions.
-image: https://picsum.photos/600/400?45
-live_url: https://example.com/studioarch
+title: "Wacanen — E-Commerce Storefront"
+custom_slug: "wacanen"
+category: "E-Commerce"
+client: "Wacanen"
+year: "2026"
+description: "Single E-Commerce website for selling clothes, built with AstroJS and Tailwind CSS for fast browsing and clean product presentation."
+image: "/image/portfolio/wacanen.webp"
+gallery:
+  - image: "/image/portfolio/wacanen.webp"
+    caption: "Wacanen Clothing Storefront"
+live_url: "https://wacanen.vercel.app/"
 tools:
-  - HTML5
-  - Modern CSS
-  - JavaScript
-  - ClientRouter
+  - AstroJS
+  - Tailwind CSS
 featured: true
 draft: false
-gallery:
-  - image: https://picsum.photos/1200/800?113
-    caption: Full-Bleed Architectural Portfolio Hero
-  - image: https://picsum.photos/1200/800?114
-    caption: High-Resolution Project Gallery with GLightbox Zoom
-  - image: https://picsum.photos/1200/800?115
-    caption: Architectural Blueprint Drawings & Specifications
-  - image: https://picsum.photos/1200/800?115
-    caption: Architectural Blueprint Drawings & Specifications
-seo:
-  title: ''
-  description: ''
-  image: ''
 ---
 
 ## Overview
 
-Studio Arch is an award-winning boutique architecture practice based in Southeast Asia, specializing in sustainable residential structures.
+Wacanen is a lightweight clothing e-commerce storefront designed to deliver fast mobile browsing and distraction-free product discovery.
 
-## Design Concept
+## Scope of Work
 
-We embraced an editorial, gallery-like layout with generous whitespace, crisp typography, and full-bleed photography to let the architectural works speak for themselves.
+- **Fast Storefront UI**: Built with AstroJS and Tailwind CSS for minimal bundle size and smooth mobile interaction.
+- **Product Showcase**: Clean catalog layout focused on product photography and quick purchase flow.
