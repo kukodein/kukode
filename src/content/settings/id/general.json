@@ -4,11 +4,11 @@
   "header_nav": [
     {
       "label": "Layanan",
-      "url": "/id/#services"
+      "url": "/#services"
     },
     {
       "label": "Proses",
-      "url": "/id/#process"
+      "url": "/#process"
     },
     {
       "label": "Portofolio",
@@ -16,15 +16,15 @@
     },
     {
       "label": "Harga",
-      "url": "/id/#pricing"
+      "url": "/#pricing"
     },
     {
       "label": "Blog",
-      "url": "/id/article/"
+      "url": "/artikel/"
     },
     {
       "label": "FAQ",
-      "url": "/id/#faq"
+      "url": "/#faq"
     }
   ],
   "header_cta_text": "Hubungi Kami",
@@ -34,7 +34,7 @@
     "items": [
       {
         "label": "Layanan",
-        "url": "/id/#services"
+        "url": "/#services"
       },
       {
         "label": "Portofolio",
@@ -42,11 +42,11 @@
       },
       {
         "label": "Harga",
-        "url": "/id/#pricing"
+        "url": "/#pricing"
       },
       {
         "label": "Tentang",
-        "url": "/id/tentang/"
+        "url": "/tentang/"
       }
     ]
   },
@@ -76,7 +76,7 @@
       },
       {
         "label": "Konsultasi Proyek",
-        "url": "/id/#contact"
+        "url": "/#contact"
       }
     ]
   },

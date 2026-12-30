@@ -9,7 +9,7 @@ interface Props {
 
 const { page, pageData, contentHtml } = Astro.props;
 
-const currentLocale = Astro.currentLocale || 'en';
+const currentLocale = Astro.currentLocale || 'id';
 const isId = currentLocale === 'id' || page?.id?.startsWith('id/');
 
 // Fetch site settings from CMS for WhatsApp number
@@ -41,7 +41,7 @@ const heroSubtitle = isId
     <div class="container text-center">
       <nav class="kk-badge-pill kk-breadcrumb-nav mb-3" aria-label="breadcrumb">
         <span class="kk-dot"></span>
-        <a href={isId ? '/id/' : '/'} class="text-decoration-none">Home</a>
+        <a href={isId ? '/' : '/en/'} class="text-decoration-none">{isId ? 'Beranda' : 'Home'}</a>
         <span class="mx-1 text-muted-kk">/</span>
         <span class="text-muted-kk">{title}</span>
       </nav>

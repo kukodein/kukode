@@ -12,11 +12,11 @@
     },
     {
       "label": "Blog",
-      "url": "/article/"
+      "url": "/en/article/"
     }
   ],
   "header_cta_text": "Get a Quotes",
-  "header_cta_url": "/#contact",
+  "header_cta_url": "/en/#contact",
   "footer_col_1": {
     "title": "Navigation",
     "items": [

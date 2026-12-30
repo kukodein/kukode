@@ -9,7 +9,7 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 
 // Fetch archive settings
 const allSettings = await getCollection('settings');
@@ -58,7 +58,7 @@ const breadcrumbSchema = {
   image={seoImage}
   canonical={currentUrl}
   alternateEn={currentUrl}
-  headerAlternateUrl="/id/"
+  headerAlternateUrl="/en/"
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

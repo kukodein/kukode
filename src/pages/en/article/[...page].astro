@@ -1,8 +1,8 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Pagination from '../../components/Pagination.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Pagination from '../../../components/Pagination.astro';
 import { getCollection } from 'astro:content';
-import { formatDate } from '../../utils/date';
+import { formatDate } from '../../../utils/date';
 
 export async function getStaticPaths({ paginate }) {
   const allPosts = await getCollection('posts', ({ id, data }) =>
@@ -14,7 +14,7 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 
 // Fetch archive settings
 const allSettings = await getCollection('settings');
@@ -50,8 +50,8 @@ const headerDesc =
   archiveSettings?.header_description ||
   'Insights, tutorials, and news from the world of web development and digital business.';
 
-const currentUrl = page.currentPage === 1 ? `${site}/article/` : `${site}/article/${page.currentPage}/`;
-const alternateId = page.currentPage === 1 ? `${site}/id/article/` : `${site}/id/article/${page.currentPage}/`;
+const currentUrl = page.currentPage === 1 ? `${site}/en/article/` : `${site}/en/article/${page.currentPage}/`;
+const alternateId = page.currentPage === 1 ? `${site}/artikel/` : `${site}/artikel/${page.currentPage}/`;
 
 // Fetch categories from CMS and only show those that have posts
 const allCategories = await getCollection('categories', ({ id }) =>
@@ -85,7 +85,7 @@ const activeCategories = allCategories
   canonical={currentUrl}
   alternateEn={currentUrl}
   alternateId={alternateId}
-  headerAlternateUrl={page.currentPage === 1 ? '/id/article/' : `/id/article/${page.currentPage}/`}
+  headerAlternateUrl={page.currentPage === 1 ? '/artikel/' : `/artikel/${page.currentPage}/`}
 >
   <main class="kk-template-page">
     <div class="container py-5">
@@ -93,7 +93,7 @@ const activeCategories = allCategories
         <!-- Breadcrumbs -->
         <nav class="kk-badge-pill kk-breadcrumb-nav mb-2" aria-label="breadcrumb">
           <span class="kk-dot"></span>
-          <a href="/" class="text-decoration-none">Home</a>
+          <a href="/en/" class="text-decoration-none">Home</a>
           <span class="mx-1 text-muted-kk">/</span>
           <span class="text-muted-kk">Articles & News</span>
           {page.currentPage > 1 && (
@@ -110,9 +110,9 @@ const activeCategories = allCategories
       <div class="d-flex mb-4 justify-content-between align-items-center">
         <!-- Category Filter Buttons -->
         <div class="d-flex gap-2 flex-wrap" id="category-filters">
-          <a href="/article/" class="btn px-3 py-1 btn-primary">All</a>
+          <a href="/en/article/" class="btn px-3 py-1 btn-primary">All</a>
           {activeCategories.map((cat) => (
-            <a href={`/category/${cat.slug}/`} class="btn px-3 py-1 btn-outline-kk">
+            <a href={`/en/category/${cat.slug}/`} class="btn px-3 py-1 btn-outline-kk">
               {cat.data.name}
             </a>
           ))}
@@ -155,7 +155,7 @@ const activeCategories = allCategories
             return (
               <div class="col-6 col-md-4">
                 <div class="kk-card p-2 h-100 d-flex flex-column">
-                  <a href={`/article/${slug}/`} class="text-decoration-none text-reset flex-grow-1">
+                  <a href={`/en/article/${slug}/`} class="text-decoration-none text-reset flex-grow-1">
                     {post.data.image && (
                       <img src={post.data.image} alt={post.data.title} class="img-fluid rounded-3 w-100 aspect-ratio-16-9 bg-light" style="min-height:100px; object-fit: cover;" loading="lazy" decoding="async" />
                     )}
@@ -252,7 +252,7 @@ const activeCategories = allCategories
                 (p) => `
               <div class="col-6 col-md-4">
                 <div class="kk-card p-2 h-100 d-flex flex-column">
-                  <a href="/article/${encodeURIComponent(p.slug)}/" class="text-decoration-none text-reset flex-grow-1">
+                  <a href="/en/article/${encodeURIComponent(p.slug)}/" class="text-decoration-none text-reset flex-grow-1">
                     <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="img-fluid rounded-3 w-100 aspect-ratio-16-9 bg-light" style="min-height:100px; object-fit: cover;" loading="lazy" decoding="async" />
                     <div class="m-2">
                       <div id="meta-post" class="d-flex justify-content-between mt-3">

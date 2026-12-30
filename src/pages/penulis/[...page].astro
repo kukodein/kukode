@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Pagination from '../../../components/Pagination.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pagination from '../../components/Pagination.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths({ paginate }) {
@@ -9,7 +9,7 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 
 // Fetch archive settings
 const allSettings = await getCollection('settings');
@@ -29,8 +29,8 @@ const headerDesc =
   archiveSettings?.header_description ||
   'Kenali sosok di balik panduan, tutorial, dan wawasan teknologi dari Kukode.';
 
-const currentUrl = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/author/${page.currentPage}/`;
-const alternateEn = page.currentPage === 1 ? `${site}/author/` : `${site}/author/${page.currentPage}/`;
+const currentUrl = page.currentPage === 1 ? `${site}/penulis/` : `${site}/penulis/${page.currentPage}/`;
+const alternateEn = page.currentPage === 1 ? `${site}/en/author/` : `${site}/en/author/${page.currentPage}/`;
 ---
 
 <BaseLayout
@@ -40,7 +40,7 @@ const alternateEn = page.currentPage === 1 ? `${site}/author/` : `${site}/author
   canonical={currentUrl}
   alternateEn={alternateEn}
   alternateId={currentUrl}
-  headerAlternateUrl={page.currentPage === 1 ? '/author/' : `/author/${page.currentPage}/`}
+  headerAlternateUrl={page.currentPage === 1 ? '/en/author/' : `/en/author/${page.currentPage}/`}
 >
   <main class="kk-template-page">
     <div class="container py-5">
@@ -59,7 +59,7 @@ const alternateEn = page.currentPage === 1 ? `${site}/author/` : `${site}/author
           return (
             <div class="col-md-6 col-lg-4">
               <div class="kk-card p-4 h-100 text-center bg-surface border d-flex flex-column align-items-center">
-                <a href={`/id/author/${slug}/`} class="text-decoration-none">
+                <a href={`/penulis/${slug}/`} class="text-decoration-none">
                   <img
                     src={authorAvatar}
                     alt={author.data.name}
@@ -71,7 +71,7 @@ const alternateEn = page.currentPage === 1 ? `${site}/author/` : `${site}/author
                   />
                 </a>
                 <h3 class="h5 font-heading fw-bold mb-1">
-                  <a href={`/id/author/${slug}/`} class="text-decoration-none text-reset">
+                  <a href={`/penulis/${slug}/`} class="text-decoration-none text-reset">
                     {author.data.name}
                   </a>
                 </h3>
@@ -81,7 +81,7 @@ const alternateEn = page.currentPage === 1 ? `${site}/author/` : `${site}/author
                 {author.data.bio && (
                   <p class="text-muted-kk small mb-4 flex-grow-1">{author.data.bio}</p>
                 )}
-                <a href={`/id/author/${slug}/`} class="btn btn-outline-kk btn-sm w-100 mt-auto">
+                <a href={`/penulis/${slug}/`} class="btn btn-outline-kk btn-sm w-100 mt-auto">
                   Lihat Artikel &rarr;
                 </a>
               </div>

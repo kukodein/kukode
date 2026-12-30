@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { page, class: className = '' } = Astro.props;
-const currentLocale = Astro.currentLocale || 'en';
+const currentLocale = Astro.currentLocale || 'id';
 const isId = currentLocale === 'id';
 
 // Do not render anything if there is only 1 page

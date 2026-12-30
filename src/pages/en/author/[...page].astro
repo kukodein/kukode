@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Pagination from '../../components/Pagination.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Pagination from '../../../components/Pagination.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths({ paginate }) {
@@ -9,7 +9,7 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 
 // Fetch archive settings
 const allSettings = await getCollection('settings');
@@ -30,8 +30,8 @@ const headerDesc =
   archiveSettings?.header_description ||
   "Meet the minds behind Kukode's guides, tutorials, and technical insights.";
 
-const currentUrl = page.currentPage === 1 ? `${site}/author/` : `${site}/author/${page.currentPage}/`;
-const alternateId = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/author/${page.currentPage}/`;
+const currentUrl = page.currentPage === 1 ? `${site}/en/author/` : `${site}/en/author/${page.currentPage}/`;
+const alternateId = page.currentPage === 1 ? `${site}/penulis/` : `${site}/penulis/${page.currentPage}/`;
 ---
 
 <BaseLayout
@@ -41,7 +41,7 @@ const alternateId = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/
   canonical={currentUrl}
   alternateEn={currentUrl}
   alternateId={alternateId}
-  headerAlternateUrl={page.currentPage === 1 ? '/id/author/' : `/id/author/${page.currentPage}/`}
+  headerAlternateUrl={page.currentPage === 1 ? '/penulis/' : `/penulis/${page.currentPage}/`}
 >
   <main class="kk-template-page">
     <div class="container py-5">
@@ -49,7 +49,7 @@ const alternateId = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/
          <!-- Breadcrumbs -->
         <nav class="kk-badge-pill kk-breadcrumb-nav mb-2" aria-label="breadcrumb">
           <span class="kk-dot"></span>
-          <a href="/" class="text-decoration-none">Home</a>
+          <a href="/en/" class="text-decoration-none">Home</a>
           <span class="mx-1 text-muted-kk">/</span>
           <span class="text-muted-kk">Authors</span>
           {page.currentPage > 1 && (
@@ -72,7 +72,7 @@ const alternateId = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/
           return (
             <div class="col-md-6 col-lg-4">
               <div class="kk-card p-4 h-100 text-center bg-surface border d-flex flex-column align-items-center">
-                <a href={`/author/${slug}/`} class="text-decoration-none">
+                <a href={`/en/author/${slug}/`} class="text-decoration-none">
                   <img
                     src={authorAvatar}
                     alt={author.data.name}
@@ -84,7 +84,7 @@ const alternateId = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/
                   />
                 </a>
                 <h3 class="h5 font-heading fw-bold mb-1">
-                  <a href={`/author/${slug}/`} class="text-decoration-none text-reset">
+                  <a href={`/en/author/${slug}/`} class="text-decoration-none text-reset">
                     {author.data.name}
                   </a>
                 </h3>
@@ -94,7 +94,7 @@ const alternateId = page.currentPage === 1 ? `${site}/id/author/` : `${site}/id/
                 {author.data.bio && (
                   <p class="text-muted-kk small mb-4 flex-grow-1">{author.data.bio}</p>
                 )}
-                <a href={`/author/${slug}/`} class="btn btn-outline-kk btn-sm w-100 mt-auto">
+                <a href={`/en/author/${slug}/`} class="btn btn-outline-kk btn-sm w-100 mt-auto">
                   View Articles &rarr;
                 </a>
               </div>

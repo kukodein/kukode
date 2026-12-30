@@ -1,8 +1,8 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Pagination from '../../../components/Pagination.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Pagination from '../../../../components/Pagination.astro';
 import { getCollection } from 'astro:content';
-import { formatDate } from '../../../utils/date';
+import { formatDate } from '../../../../utils/date';
 
 export async function getStaticPaths({ paginate }) {
   const categories = await getCollection('categories', ({ id }) =>
@@ -45,7 +45,7 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page, category, categorySlug } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 const slug = categorySlug;
 
 // Fetch all English published posts
@@ -110,9 +110,9 @@ const searchIndex = allCategoryPosts.map((p) => ({
   image: p.data.image || '/image/default-thumbnail.jpg',
 }));
 
-const currentUrl = page.currentPage === 1 ? `${site}/category/${slug}/` : `${site}/category/${slug}/${page.currentPage}/`;
-const alternateIdUrl = idSlug ? (page.currentPage === 1 ? `${site}/id/category/${idSlug}/` : `${site}/id/category/${idSlug}/${page.currentPage}/`) : undefined;
-const headerAlternateUrl = idSlug ? (page.currentPage === 1 ? `/id/category/${idSlug}/` : `/id/category/${idSlug}/${page.currentPage}/`) : '/id/article/';
+const currentUrl = page.currentPage === 1 ? `${site}/en/category/${slug}/` : `${site}/en/category/${slug}/${page.currentPage}/`;
+const alternateIdUrl = idSlug ? (page.currentPage === 1 ? `${site}/kategori/${idSlug}/` : `${site}/kategori/${idSlug}/${page.currentPage}/`) : undefined;
+const headerAlternateUrl = idSlug ? (page.currentPage === 1 ? `/kategori/${idSlug}/` : `/kategori/${idSlug}/${page.currentPage}/`) : '/artikel/';
 
 const baseTitle = `${category.data.name} | Articles & News | Kukode`;
 const title = page.currentPage > 1 ? `${category.data.name} - Page ${page.currentPage} | Articles & News | Kukode` : baseTitle;
@@ -134,9 +134,9 @@ const description =
       <div class="text-center mb-5">
         <nav class="kk-badge-pill kk-breadcrumb-nav mb-2" aria-label="breadcrumb">
           <span class="kk-dot"></span>
-          <a href="/" class="text-decoration-none">Home</a>
+          <a href="/en/" class="text-decoration-none">Home</a>
           <span class="mx-1 text-muted-kk">/</span>
-          <a href="/article/" class="text-decoration-none">Articles</a>
+          <a href="/en/article/" class="text-decoration-none">Articles</a>
           <span class="mx-1 text-muted-kk">/</span>
           <span class="text-muted-kk">{category.data.name}</span>
           {page.currentPage > 1 && (
@@ -157,12 +157,12 @@ const description =
       <!-- Category Filter Tabs & Live Search Input -->
       <div class="d-flex mb-4 justify-content-between align-items-center flex-wrap gap-3">
         <div class="d-flex gap-2 flex-wrap" id="category-filters">
-          <a href="/article/" class="btn px-3 py-1 btn-outline-kk">All</a>
+          <a href="/en/article/" class="btn px-3 py-1 btn-outline-kk">All</a>
           {activeCategories.map((cat) => {
             const isActive = cat.slug === slug;
             return (
               <a
-                href={`/category/${cat.slug}/`}
+                href={`/en/category/${cat.slug}/`}
                 class={`btn px-3 py-1 ${isActive ? 'btn-primary' : 'btn-outline-kk'}`}
               >
                 {cat.data.name}
@@ -209,7 +209,7 @@ const description =
             return (
               <div class="col-6 col-md-4">
                 <div class="kk-card p-2 h-100 d-flex flex-column">
-                  <a href={`/article/${postSlug}/`} class="text-decoration-none text-reset flex-grow-1">
+                  <a href={`/en/article/${postSlug}/`} class="text-decoration-none text-reset flex-grow-1">
                     {post.data.image && (
                       <img
                         src={post.data.image}
@@ -246,7 +246,7 @@ const description =
         {page.data.length === 0 && (
           <div class="text-center py-5">
             <p class="text-muted-kk">No articles found in this category yet.</p>
-            <a href="/article/" class="btn btn-outline-kk btn-sm mt-2">View All Articles</a>
+            <a href="/en/article/" class="btn btn-outline-kk btn-sm mt-2">View All Articles</a>
           </div>
         )}
 
@@ -322,7 +322,7 @@ const description =
                 (p) => `
               <div class="col-6 col-md-4">
                 <div class="kk-card p-2 h-100 d-flex flex-column">
-                  <a href="/article/${encodeURIComponent(p.slug)}/" class="text-decoration-none text-reset flex-grow-1">
+                  <a href="/en/article/${encodeURIComponent(p.slug)}/" class="text-decoration-none text-reset flex-grow-1">
                     <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="img-fluid rounded-3 w-100 aspect-ratio-16-9 bg-light" style="min-height:100px; object-fit: cover;" loading="lazy" decoding="async" />
                     <div class="m-2">
                       <div id="meta-post" class="d-flex justify-content-between mt-3">

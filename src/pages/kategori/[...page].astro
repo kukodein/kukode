@@ -5,11 +5,11 @@ import { getCollection } from 'astro:content';
 
 export async function getStaticPaths({ paginate }) {
   const categories = await getCollection('categories', ({ id }) =>
-    id.startsWith('en/')
+    id.startsWith('id/')
   );
   const posts = await getCollection(
     'posts',
-    ({ id, data }) => id.startsWith('en/') && !data.draft
+    ({ id, data }) => id.startsWith('id/') && !data.draft
   );
 
   const categoriesWithCount = categories
@@ -19,15 +19,15 @@ export async function getStaticPaths({ paginate }) {
         const postCat = p.data.category?.toLowerCase();
         return (
           postCat === catName ||
-          (catName === 'information' && postCat === 'informasi') ||
+          (catName === 'informasi' && postCat === 'information') ||
           (catName === 'website' && postCat === 'situs web') ||
           (catName === 'tutorial' && postCat === 'panduan')
         );
       }).length;
       const slug =
         cat.data.custom_slug ||
-        cat.data.slug_en ||
-        cat.id.replace(/^en\//, '').replace(/\.(md|json)$/, '');
+        cat.data.slug_id ||
+        cat.id.replace(/^id\//, '').replace(/\.(md|json)$/, '');
       return {
         ...cat,
         count,
@@ -40,36 +40,35 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 
 // Fetch archive settings
 const allSettings = await getCollection('settings');
-const archiveSettings = (
-  allSettings.find((s) => s.id === 'en/archives' || s.id === 'en/archives.json') ||
-  allSettings.find((s) => s.id === 'archives' || s.id === 'archives.json')
+const archiveSettings = allSettings.find(
+  (s) => s.id === 'id/archives' || s.id === 'id/archives.json'
 )?.data?.categories;
 
-const baseTitle = archiveSettings?.seo?.title || archiveSettings?.seo_title || 'All Categories | Kukode';
-const title = page.currentPage > 1 ? `${baseTitle.replace(/ \| Kukode$/, '')} - Page ${page.currentPage} | Kukode` : baseTitle;
+const baseTitle = archiveSettings?.seo?.title || archiveSettings?.seo_title || 'Daftar Kategori | Kukode';
+const title = page.currentPage > 1 ? `${baseTitle.replace(/ \| Kukode$/, '')} - Halaman ${page.currentPage} | Kukode` : baseTitle;
 const description =
   archiveSettings?.seo?.description ||
   archiveSettings?.seo_description ||
-  'Browse articles and guides across all topics and categories on Kukode.';
+  'Jelajahi artikel dan panduan berdasarkan kategori topik di Kukode.';
 const seoImage = archiveSettings?.seo?.image || archiveSettings?.seo_image || '/image/default-thumbnail.jpg';
-const headerTitle = archiveSettings?.header_title || 'Explore by Category';
+const headerTitle = archiveSettings?.header_title || 'Jelajahi Berdasarkan Kategori';
 const headerDesc =
   archiveSettings?.header_description ||
-  'Browse articles, tutorials, and guides grouped by topics to help your digital journey.';
+  'Temukan artikel, tutorial, dan panduan yang dikelompokkan berdasarkan topik untuk mendukung bisnis digital Anda.';
 
-const currentUrl = page.currentPage === 1 ? `${site}/category/` : `${site}/category/${page.currentPage}/`;
-const alternateId = page.currentPage === 1 ? `${site}/id/category/` : `${site}/id/category/${page.currentPage}/`;
+const currentUrl = page.currentPage === 1 ? `${site}/kategori/` : `${site}/kategori/${page.currentPage}/`;
+const alternateEn = page.currentPage === 1 ? `${site}/en/category/` : `${site}/en/category/${page.currentPage}/`;
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
-    { '@type': 'ListItem', position: 2, name: 'Categories', item: `${site}/category/` },
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Kategori', item: `${site}/kategori/` },
   ],
 };
 ---
@@ -79,9 +78,9 @@ const breadcrumbSchema = {
   description={description}
   image={seoImage}
   canonical={currentUrl}
-  alternateEn={currentUrl}
-  alternateId={alternateId}
-  headerAlternateUrl={page.currentPage === 1 ? '/id/category/' : `/id/category/${page.currentPage}/`}
+  alternateEn={alternateEn}
+  alternateId={currentUrl}
+  headerAlternateUrl={page.currentPage === 1 ? '/en/category/' : `/en/category/${page.currentPage}/`}
 >
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -95,13 +94,13 @@ const breadcrumbSchema = {
         <!-- Breadcrumbs -->
         <nav class="kk-badge-pill kk-breadcrumb-nav mb-2">
           <span class="kk-dot"></span>
-          <a href="/" class="text-decoration-none">Home</a>
+          <a href="/" class="text-decoration-none">Beranda</a>
           <span class="mx-1 text-muted-kk">/</span>
-          <span class="text-muted-kk">Categories</span>
+          <span class="text-muted-kk">Kategori</span>
           {page.currentPage > 1 && (
             <>
               <span class="mx-1 text-muted-kk">/</span>
-              <span class="text-muted-kk">Page {page.currentPage}</span>
+              <span class="text-muted-kk">Halaman {page.currentPage}</span>
             </>
           )}
         </nav>
@@ -119,12 +118,12 @@ const breadcrumbSchema = {
               <div>
                 <div class="d-flex justify-content-between align-items-center mb-2">
                   <h2 class="h4 font-heading fw-bold mb-0">
-                    <a href={`/category/${cat.slug}/`} class="text-decoration-none text-reset">
+                    <a href={`/kategori/${cat.slug}/`} class="text-decoration-none text-reset">
                       {cat.data.name}
                     </a>
                   </h2>
                   <span class="badge text-bg-primary fw-normal">
-                    {cat.count} Articles
+                    {cat.count} Artikel
                   </span>
                 </div>
                 {cat.data.description && (
@@ -138,7 +137,7 @@ const breadcrumbSchema = {
 
       {page.data.length === 0 && (
         <div class="text-center py-5">
-          <p class="text-muted-kk">No categories available at the moment.</p>
+          <p class="text-muted-kk">Belum ada kategori saat ini.</p>
         </div>
       )}
 

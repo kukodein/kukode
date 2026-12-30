@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 
-const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.com';
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://kukode.id';
 const slug = project.data.custom_slug || project.id.replace(/\.(md|mdx)$/, '');
 
 const title = project.data.seo?.title || project.data.seo_title || `${project.data.title} | Portfolio - Kukode`;
@@ -61,7 +61,7 @@ const galleryItems = rawGallery.map((item: any) => {
   image={projectImage}
   noindex={true}
   canonical={`${site}/portfolio/${slug}/`}
-  headerAlternateUrl="/id/"
+  headerAlternateUrl="/en/"
 >
   <Fragment slot="head">
     <link href="/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />

@@ -1,5 +1,5 @@
 ---
-const currentLocale = Astro.currentLocale || 'en';
+const currentLocale = Astro.currentLocale || 'id';
 const isId = currentLocale === 'id';
 
 const message = isId
@@ -7,7 +7,7 @@ const message = isId
   : 'This website uses cookies to ensure you get the best browsing experience on our website. Learn more in our';
 
 const privacyText = isId ? 'Kebijakan Privasi' : 'Privacy Policy';
-const privacyLink = isId ? '/id/kebijakan-privasi/' : '/privacy-policy/';
+const privacyLink = isId ? '/kebijakan-privasi/' : '/en/privacy-policy/';
 
 const acceptText = isId ? 'Setuju' : 'Accept';
 const declineText = isId ? 'Tutup' : 'Decline';

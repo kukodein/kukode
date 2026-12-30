@@ -2,16 +2,16 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://kukode.com';
-  const posts = await getCollection('posts', ({ id, data }) => id.startsWith('id/') && !data.draft);
+  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://kukode.id';
+  const posts = await getCollection('posts', ({ id, data }) => id.startsWith('en/') && !data.draft);
   const sortedPosts = posts.sort(
     (a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
   );
 
   const itemsXml = sortedPosts
     .map((post) => {
-      const slug = post.data.custom_slug || post.id.replace(/^id\//, '');
-      const link = `${baseUrl}/id/article/${slug}/`;
+      const slug = post.data.custom_slug || post.id.replace(/^en\//, '');
+      const link = `${baseUrl}/en/article/${slug}/`;
       const pubDate = new Date(post.data.pubDate).toUTCString();
 
       return `    <item>
@@ -27,11 +27,11 @@ export const GET: APIRoute = async ({ site }) => {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Kukode Blog - Artikel &amp; Berita</title>
-    <description>Artikel, tutorial, dan wawasan terbaru dari Kukode Digital Technology</description>
-    <link>${baseUrl}/id/article/</link>
-    <atom:link href="${baseUrl}/id/rss.xml" rel="self" type="application/rss+xml" />
-    <language>id</language>
+    <title>Kukode Blog - Articles &amp; News</title>
+    <description>Latest articles, insights, and news from Kukode Digital Technology</description>
+    <link>${baseUrl}/en/article/</link>
+    <atom:link href="${baseUrl}/en/rss.xml" rel="self" type="application/rss+xml" />
+    <language>en</language>
 ${itemsXml}
   </channel>
 </rss>`;
@@ -42,4 +42,3 @@ ${itemsXml}
     },
   });
 };
-
