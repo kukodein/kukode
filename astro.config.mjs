@@ -42,8 +42,26 @@ function serverHeadersIntegration() {
   Cache-Control: public, max-age=31536000, immutable
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+/sitemap.xsl
+  Content-Type: application/xml; charset=utf-8
 `;
         await fs.writeFile(path.join(outDir, '_headers'), headersContent, 'utf-8');
+
+        // Ensure @astrojs/sitemap XML files use relative /sitemap.xsl (works on any domain / preview URL)
+        const outFiles = await fs.readdir(outDir);
+        for (const file of outFiles) {
+          if (/^sitemap(-index|-\d+)?\.xml$/.test(file)) {
+            const filePath = path.join(outDir, file);
+            const xml = await fs.readFile(filePath, 'utf-8');
+            const updated = xml.replace(
+              /href="https?:\/\/[^"]+\/sitemap\.xsl"/g,
+              'href="/sitemap.xsl"'
+            );
+            if (updated !== xml) {
+              await fs.writeFile(filePath, updated, 'utf-8');
+            }
+          }
+        }
 
         // 2. Build .htaccess (Apache / cPanel / LiteSpeed)
         let htaccessContent = `<IfModule mod_headers.c>
